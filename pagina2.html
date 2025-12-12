@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Librería de Componentes UI - Página 2</title> 
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="ui-header">
+        <h1>⚙️ Componentes Avanzados y Layouts</h1>
+        <p>Elementos complejos y patrones de diseño</p>
+    </header>
+
+    <nav class="nav-paginas">
+        <a href="index.html">Inicio</a>
+        <a href="pagina1.html">Página 1</a> 
+        <a href="pagina2.html" class="active">Página 2</a> 
+        <a href="pagina3.html">Página 3</a>
+    </nav>
+    
+    <nav class="nav-componentes">
+        <a href="#componente-4">4. Navbar</a>
+        <a href="#componente-5">5. Modal</a>
+        <a href="#componente-6">6. Alertas/Badges</a>
+    </nav>
+
+
+    <main class="component-container">
+        
+        <section id="componente-4" class="component-card">
+            <h2>Componente 4: Barra de Navegación Responsive</h2>
+            <p>Un menú de navegación completo con logo, enlaces y un menú de hamburguesa para móvil.</p>
+
+            <div class="component-visual">
+                <nav class="navbar-responsive">
+                    <a href="#" class="navbar-logo">
+                        🌐 Brand
+                    </a>
+
+                    <button class="navbar-toggler" aria-label="Abrir Menú" id="menu-toggler">
+                        <span class="toggler-icon"></span>
+                    </button>
+
+                    <div class="navbar-collapse" id="navbar-menu">
+                        <ul class="navbar-nav">
+                            <li><a href="#" class="nav-link current">Inicio</a></li>
+                            <li><a href="#" class="nav-link">Servicios</a></li>
+                            <li><a href="#" class="nav-link">Productos</a></li>
+                            <li><a href="#" class="nav-link btn-primary btn-small">Contacto</a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+        </section>
+
+        <section id="componente-5" class="component-card">
+            <h2>Componente 5: Modal / Diálogo</h2>
+            <p>Estructura estilizada para ventanas emergentes, con variantes para diferentes propósitos (Informativo, Confirmación, Alerta). Requiere JavaScript para la funcionalidad de mostrar/ocultar.</p>
+
+            <div class="component-visual">
+                <button class="btn btn-primary" id="open-modal-default-btn">Modal Estándar</button>
+                <button class="btn btn-success" id="open-modal-confirm-btn">Modal Confirmación</button>
+                <button class="btn btn-danger" id="open-modal-alert-btn">Modal Alerta Crítica</button>
+            </div>
+        </section>
+
+        <section id="componente-6" class="component-card">
+        <h2>Componente 6: Alertas, Badges y Tooltips</h2>
+        <p>Elementos pequeños para notificaciones, metadatos y ayuda contextual.</p>
+
+        <div class="component-visual">
+            
+            <h3>6.1. Alertas de Notificación (Alerts)</h3>
+            <p class="description-text">Mensajes de retroalimentación de alto impacto para el usuario.</p>
+            <div class="alert-showcase">
+                <div class="ui-alert alert-success" role="alert">
+                    <strong>¡Éxito!</strong> El registro se ha guardado correctamente.
+                </div>
+                <div class="ui-alert alert-info" role="alert">
+                    <strong>Información:</strong> Esta es una versión beta del servicio.
+                </div>
+                <div class="ui-alert alert-warning" role="alert">
+                    <strong>Advertencia:</strong> Su sesión expirará en 5 minutos.
+                </div>
+                <div class="ui-alert alert-danger" role="alert">
+                    <strong>¡Error!</strong> No se pudo conectar al servidor de la base de datos.
+                </div>
+            </div>
+            
+            <hr>
+
+            <h3>6.2. Etiquetas y Contadores (Badges)</h3>
+            <p class="description-text">Pequeños indicadores de metadatos o recuento.</p>
+            <div class="badge-showcase">
+                <span class="ui-badge badge-primary">Nuevo</span>
+                <span class="ui-badge badge-secondary">Etiqueta</span>
+                <span class="ui-badge badge-success">Activo</span>
+                <span class="ui-badge badge-danger">Descontinuado</span>
+                <span class="ui-badge badge-warning">Pendiente</span>
+                <span class="ui-badge badge-info">3 Notificaciones</span>
+            </div>
+
+            <hr>
+            
+            <h3>6.3. Ayuda Contextual (Tooltips)</h3>
+            <p class="description-text">Texto de ayuda que aparece al pasar el cursor (implementación solo CSS/HTML).</p>
+            <div class="tooltip-showcase">
+                <button class="btn btn-default">
+                    Campo de Usuario 
+                    <span class="ui-tooltip-container">
+                        <span class="tooltip-icon">❓</span>
+                        <span class="ui-tooltip-text tooltip-top">
+                            El nombre de usuario debe ser único y sin espacios.
+                        </span>
+                    </span>
+                </button>
+
+                <button class="btn btn-default">
+                    Ver Detalles
+                    <span class="ui-tooltip-container">
+                        <span class="tooltip-icon">ⓘ</span>
+                        <span class="ui-tooltip-text tooltip-bottom">
+                            Muestra la información de la cuenta completa.
+                        </span>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <footer class="ui-pagination">
+        <a href="pagina1.html" class="page-link">Anterior</a>
+        <a href="index.html" class="page-link">Inicio</a>
+        <a href="pagina1.html" class="page-link">1</a>
+        <a href="pagina2.html" class="page-link current">2</a>
+        <a href="pagina3.html" class="page-link">3</a>
+        <a href="pagina3.html" class="page-link">Siguiente</a>
+    </footer>
+
+    <div class="ui-modal-overlay" id="modal-default">
+    <div class="ui-modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-default-title">
+        <div class="modal-header">
+            <h3 id="modal-default-title">📚 Detalles del Producto</h3>
+            <button class="modal-close-btn" aria-label="Cerrar Diálogo" data-close-modal="default">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p>Esta es una ventana de diálogo estándar para mostrar contenido detallado o formularios complejos. Es neutral en color.</p>
+            <ul>
+                <li>Uso principal: Mostrar información extra.</li>
+                <li>Botón principal: <b>Aceptar</b>.</li>
+            </ul>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-default" data-close-modal="default">Cerrar</button>
+            <button class="btn btn-primary" data-close-modal="default">Aceptar</button>
+        </div>
+    </div>
+</div>
+
+<div class="ui-modal-overlay" id="modal-confirm">
+    <div class="ui-modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-confirm-title">
+        <div class="modal-header modal-header-success">
+            <h3 id="modal-confirm-title">✅ Confirmar Acción</h3>
+            <button class="modal-close-btn" aria-label="Cerrar Diálogo" data-close-modal="confirm">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p>¿Está seguro de que desea <b>confirmar</b> y aplicar los cambios? Esta acción no se podrá deshacer inmediatamente.</p>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" data-close-modal="confirm">Cancelar</button>
+            <button class="btn btn-success" data-close-modal="confirm">Confirmar</button>
+        </div>
+    </div>
+</div>
+
+<div class="ui-modal-overlay" id="modal-alert">
+    <div class="ui-modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-alert-title">
+        <div class="modal-header modal-header-danger">
+            <h3 id="modal-alert-title">⚠️ Advertencia de Eliminación</h3>
+            <button class="modal-close-btn" aria-label="Cerrar Diálogo" data-close-modal="alert">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p><b>¡Atención!</b> Esta acción eliminará permanentemente los datos seleccionados. Confirme su decisión para continuar.</p>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-default" data-close-modal="alert">Cancelar</button>
+            <button class="btn btn-danger" data-close-modal="alert">Eliminar</button>
+        </div>
+    </div>
+</div>
+
+    <script>
+        // Obtiene los elementos por sus IDs para el Componente 4 (Navbar)
+        const toggler = document.getElementById('menu-toggler');
+        const menu = document.getElementById('navbar-menu');
+
+        // Agrega un 'listener' al botón del Navbar
+        toggler.addEventListener('click', () => {
+            toggler.classList.toggle('is-active');
+            menu.classList.toggle('is-open');
+        });
+        
+        // --- Lógica para Múltiples Modales (Componente 5) ---
+
+        // 1. Obtener todos los botones que abren modales (por ID)
+        const openModalDefaultBtn = document.getElementById('open-modal-default-btn');
+        const openModalConfirmBtn = document.getElementById('open-modal-confirm-btn');
+        const openModalAlertBtn = document.getElementById('open-modal-alert-btn');
+
+        // 2. Obtener los modales (por ID)
+        const modalDefault = document.getElementById('modal-default');
+        const modalConfirm = document.getElementById('modal-confirm');
+        const modalAlert = document.getElementById('modal-alert');
+
+        // 3. Obtener todos los botones de cerrar dentro de los modales (por data-attribute)
+        const closeModalButtons = document.querySelectorAll('[data-close-modal]');
+
+        // Función para abrir un modal específico
+        function openModal(modalElement) {
+            modalElement.classList.add('is-open');
+        }
+
+        // Función para cerrar un modal específico
+        function closeModal(modalElement) {
+            modalElement.classList.remove('is-open');
+        }
+
+        // 4. Configurar los Listeners de apertura
+        openModalDefaultBtn.addEventListener('click', () => openModal(modalDefault));
+        openModalConfirmBtn.addEventListener('click', () => openModal(modalConfirm));
+        openModalAlertBtn.addEventListener('click', () => openModal(modalAlert));
+
+        // 5. Configurar los Listeners de cierre (genéricos)
+        closeModalButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Obtenemos el tipo de modal a cerrar (ej: 'default', 'confirm', 'alert')
+                const modalType = button.getAttribute('data-close-modal');
+                const modalToClose = document.getElementById(`modal-${modalType}`);
+                if (modalToClose) {
+                    closeModal(modalToClose);
+                }
+            });
+        });
+
+        // 6. Configurar cierre al hacer clic en el overlay o presionar ESC
+        const allModals = [modalDefault, modalConfirm, modalAlert];
+
+        // Cierre al hacer clic en el overlay
+        allModals.forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                // Solo cierra si se hizo clic en el contenedor principal (el overlay)
+                if (e.target.classList.contains('ui-modal-overlay')) {
+                    closeModal(modal);
+                }
+            });
+        });
+
+        // Cierre al presionar la tecla ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                // Busca el modal que esté abierto actualmente y ciérralo
+                const openModalElement = document.querySelector('.ui-modal-overlay.is-open');
+                if (openModalElement) {
+                    closeModal(openModalElement);
+                }
+            }
+        });
+        // --- Fin Lógica de Modales ---
+    </script>
+    </body>
+</html>

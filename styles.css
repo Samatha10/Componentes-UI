@@ -1,0 +1,1452 @@
+/* --- 1. Variables CSS (Paleta de Colores Reutilizables) --- */
+:root {
+    --color-primary: #ff009df7;     
+    --color-secondary: #6c757d;   
+    --color-accent: #ffc107;      
+    --color-background: #f8f9fa;  
+    --color-text: #212529;        
+    --color-light: #ffffff;       
+    --color-success: #28a745;     
+    --color-danger: #dc3545;      
+    --color-warning: #ffc107;     /* NUEVO: Botón de Advertencia */
+    --color-default: #e9ecef;     
+    --border-radius: 8px;
+    --padding-base: 1.5rem;
+}
+
+/* --- 2. Estilos Generales --- */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    line-height: 1.6;
+    scroll-padding-top: 130px; 
+}
+
+/* --- 3. Interfaz Superior (Header) --- */
+.ui-header {
+    background-color: var(--color-primary);
+    color: var(--color-light);
+    padding: var(--padding-base);
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* --- 4. Panel de Navegación PRINCIPAL (Entre Páginas) --- */
+.nav-paginas {
+    display: flex; justify-content: center; background-color: #495057; padding: 0.5rem 0; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.nav-paginas a {
+    color: var(--color-light); padding: 0.5rem 1rem; text-decoration: none; transition: background-color 0.3s ease;
+}
+.nav-paginas a:hover { background-color: #6c757d; }
+.nav-paginas a.active { background-color: var(--color-primary); font-weight: bold; }
+
+/* --- 4. Sección de Paginación (CORREGIDA Y ESTILIZADA) --- */
+
+.ui-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem var(--padding-base);
+    background-color: var(--color-light);
+    border-top: 1px solid #dee2e6;
+    gap: 8px; /* Espacio horizontal reducido entre elementos */
+    flex-wrap: wrap; /* Asegura que la paginación se ajuste en pantallas pequeñas */
+}
+
+.pagination-info {
+    color: var(--color-secondary);
+    margin-right: 15px; /* Espacio separador entre el info y los enlaces */
+    font-size: 0.9rem;
+}
+
+.page-link {
+    /* Estilo base de los enlaces */
+    text-decoration: none;
+    color: var(--color-primary);
+    padding: 8px 12px;
+    border: 1px solid var(--color-primary);
+    border-radius: 6px;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+    font-weight: 500;
+}
+
+.page-link:hover:not(.current):not(.disabled) {
+    /* Estado Hover */
+    background-color: var(--color-primary);
+    color: var(--color-light);
+    border-color: var(--color-primary);
+}
+
+.page-link.current {
+    /* Estado Activo/Seleccionado */
+    background-color: var(--color-primary);
+    color: var(--color-light);
+    font-weight: bold;
+    border-color: var(--color-primary);
+    pointer-events: none; /* Deshabilita el click en la página actual */
+}
+
+.page-link.disabled {
+    /* Estado Deshabilitado (para botones 'Anterior'/'Siguiente' en los extremos) */
+    pointer-events: none; /* Evita clics */
+    opacity: 0.6;
+    background-color: #e9ecef;
+    color: var(--color-secondary);
+    border-color: #dee2e6;
+}
+
+/* --- 5. Panel de Navegación INTERNA (Componentes) --- */
+.nav-componentes {
+    position: sticky; top: 0; display: flex; justify-content: center; background-color: var(--color-light); 
+    border-bottom: 1px solid #dee2e6; padding: 0.75rem 0; z-index: 10; 
+}
+.nav-componentes a {
+    color: var(--color-text); padding: 0.5rem 1.5rem; text-decoration: none; border-radius: 4px; transition: background-color 0.3s ease, color 0.3s;
+}
+.nav-componentes a:hover {
+    background-color: var(--color-primary); color: var(--color-light);
+}
+
+
+/* --- 6. Contenedor Principal (Disposición Vertical de Bloques) --- */
+.component-container {
+    padding: var(--padding-base); max-width: 900px; margin: 0 auto; min-height: 500px;
+}
+
+/* Estilo para cada tarjeta de componente */
+.component-card {
+    background-color: var(--color-light); padding: var(--padding-base); border-radius: 12px; 
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15); margin-bottom: 30px; 
+}
+.component-visual {
+    margin-top: 1rem; padding: 1rem; border-radius: var(--border-radius); background-color: var(--color-background); text-align: center;
+}
+
+/* --- 7. Estilos de Componente 1: Botones Avanzados --- */
+
+/* Uso de CSS Grid para organizar las mini-tarjetas */
+.button-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Dos columnas iguales */
+    gap: 20px; 
+    padding: 0; border: none; background-color: transparent;
+}
+
+.mini-card {
+    background-color: var(--color-light); padding: 1rem; border-radius: var(--border-radius);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); text-align: center; border: 1px solid #e9ecef;
+}
+
+.mini-card h3 { margin-top: 0; font-size: 1.1rem; color: var(--color-primary); }
+.mini-card p { font-size: 0.85rem; margin-bottom: 1rem; min-height: 35px; }
+
+
+/* Base del Botón (Transiciones y Posicionamiento) */
+.btn {
+    padding: 0.75rem 1.5rem; border: none; border-radius: 6px; font-size: 1rem; cursor: pointer;
+    font-weight: bold; text-transform: uppercase;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); /* Transición avanzada */
+    position: relative; overflow: hidden; 
+}
+
+/* 7.1. Variantes de Color */
+.btn-primary { background-color: var(--color-primary); color: var(--color-light); }
+.btn-secondary { background-color: var(--color-secondary); color: var(--color-light); }
+.btn-success { background-color: var(--color-success); color: var(--color-light); }
+.btn-danger { background-color: var(--color-danger); color: var(--color-light); }
+
+.btn-warning { /* ESTILO NUEVO */
+    background-color: var(--color-warning);
+    color: var(--color-text); /* Texto oscuro para el fondo amarillo */
+}
+
+.btn-default { 
+    background-color: var(--color-default); color: var(--color-text); border: 1px solid #ced4da;
+}
+
+/* 7.2. Botón Terciario (Outline) */
+.btn-outline {
+    background-color: transparent; border: 2px solid; padding: 0.75rem 1.4rem; 
+}
+.btn-outline.btn-primary {
+    border-color: var(--color-primary); color: var(--color-primary);
+}
+.btn-outline.btn-primary:hover {
+    background-color: var(--color-primary); color: var(--color-light);
+}
+
+/* 7.3. Botón de Texto */
+.btn-text {
+    background-color: transparent; color: var(--color-primary); text-transform: none; padding: 0.5rem 0.75rem;
+}
+.btn-text:hover {
+    background-color: rgba(0, 123, 255, 0.1); transform: none; box-shadow: none;
+}
+
+/* 7.4. Botón de Icono y FAB */
+.btn-icon-only {
+    width: 44px; height: 44px; padding: 0; line-height: 1; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 1.2rem;
+}
+.btn-fab {
+    width: 56px; height: 56px; padding: 0; line-height: 1; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 2rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* 7.5. Pseudo-clases y Transformaciones */
+.btn:hover:not([disabled]):not(.btn-text) { 
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    transform: translateY(-3px) scale(1.02); 
+}
+.btn:focus { 
+    outline: 3px solid var(--color-accent); 
+    outline-offset: 2px;
+}
+.btn[disabled] { 
+    opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; pointer-events: none;
+}
+
+/* 7.6. Botón Cargando (Pseudo-elemento y Keyframes) */
+@keyframes spin { 
+    to { transform: rotate(360deg); }
+}
+.is-loading {
+    pointer-events: none; opacity: 0.8; position: relative; color: transparent !important; 
+}
+.is-loading::before { 
+    content: ''; position: absolute; top: 50%; left: 50%;
+    width: 20px; height: 20px; margin-top: -10px; margin-left: -10px;
+    border: 3px solid rgba(255, 255, 255, 0.5);
+    border-top-color: var(--color-light); 
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+
+/* --- 8. Media Queries (Diseño Responsive) --- */
+@media (max-width: 700px) {
+    /* El Grid se convierte en una sola columna en móviles */
+    .button-grid {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 600px) {
+    .nav-paginas a, .nav-componentes a {
+        font-size: 0.85rem; padding: 0.5rem 0.75rem;
+    }
+}
+
+/* --- 8. Estilos de Componente 2: Campos de Formulario --- */
+
+.full-width-form {
+    padding: 1rem;
+    text-align: left; /* Alineación a la izquierda para el formulario */
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1.5rem; /* Más espacio vertical entre campos, como en la imagen */
+}
+
+.form-group label {
+    font-weight: bold;
+    color: var(--color-text);
+    margin-bottom: 0.5rem;
+    font-size: 1rem; /* Ajustado para que se vea como en la imagen */
+}
+
+/* Estilos base para Inputs, Selects y Textareas */
+input[type="text"], 
+input[type="email"], 
+input[type="tel"],
+textarea, 
+select {
+    width: 100%; /* Ocupa todo el ancho */
+    padding: 12px 15px; /* Más padding para que sean más altos, como en la imagen */
+    border: 1px solid #ced4da;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    color: var(--color-text);
+    background-color: var(--color-light);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    box-sizing: border-box; /* Asegura que el padding no afecte el 100% del width */
+}
+
+/* Pseudo-clase :focus avanzada (anillo de sombra azul) */
+input:focus, 
+textarea:focus, 
+select:focus {
+    border-color: var(--color-primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25); 
+}
+
+/* --- Estados de Validación (Pseudo-clases) --- */
+
+/* Estado :invalid (Cuando 'required' no está cumplido) */
+input:required:invalid:not(:focus),
+textarea:required:invalid:not(:focus),
+select:required:invalid:not(:focus) {
+    border-color: var(--color-danger);
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1);
+}
+
+/* Estilo específico para Select (quitando la apariencia por defecto) */
+select {
+    appearance: none;
+    -webkit-appearance: none;
+    /* Icono de flecha SVG */
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23212529' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%2fpolyline%3e%3c%2fsvg%3e");
+    background-repeat: no-repeat;
+    background-position: right 15px center; /* Ajuste la posición */
+    background-size: 18px;
+    padding-right: 40px; 
+}
+
+
+/* --- Radio Buttons y Checkboxes Personalizados --- */
+
+/* Contenedor Flexbox para los radio buttons (Sexo) */
+.radio-showcase {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+/* Para el checkbox de ancho completo (Términos) */
+.checkbox-full {
+    flex-direction: row; 
+    align-items: center;
+}
+
+/* Ocultamos los inputs nativos (radio y checkbox) */
+.custom-radio, .custom-checkbox {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+/* Contenedor visual (la caja/círculo) */
+.custom-radio + label::before,
+.custom-checkbox + label::before {
+    content: ''; /* Pseudo-elemento ::before */
+    display: inline-block;
+    width: 20px; /* Tamaño un poco más grande */
+    height: 20px;
+    margin-right: 10px;
+    vertical-align: middle;
+    border: 2px solid var(--color-secondary);
+    border-radius: 4px; 
+    transition: all 0.2s ease;
+}
+
+/* Estilo para Radio (Círculo) */
+.custom-radio + label::before {
+    border-radius: 50%;
+}
+
+/* Estado :checked (el interior) */
+.custom-radio:checked + label::before,
+.custom-checkbox:checked + label::before {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+/* Icono de Checkbox (Pseudo-elemento ::after) */
+.custom-checkbox:checked + label::after { 
+    content: '✓'; 
+    display: block;
+    position: absolute;
+    /* Ajuste de posición: 12px desde el inicio del label + mitad del ancho del pseudo-elemento */
+    left: 12px; 
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 16px; 
+    color: var(--color-light);
+    line-height: 1;
+}
+
+/* Icono de Radio (Punto central) */
+.custom-radio:checked + label::after {
+    content: '';
+    display: block;
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--color-light);
+}
+
+/* Pseudo-clase :focus (para accesibilidad) */
+.custom-radio:focus + label::before,
+.custom-checkbox:focus + label::before {
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.5);
+    border-color: var(--color-primary);
+}
+
+/* Aseguramos que los labels sean clickables y permitan posicionar los pseudo-elementos */
+.custom-radio + label, .custom-checkbox + label {
+    position: relative;
+    cursor: pointer;
+    padding-left: 30px; /* Espacio para el pseudo-elemento antes del texto */
+    display: inline-block;
+    margin-right: 10px; /* Espacio entre opciones de radio */
+}
+
+/* Botón de Envío */
+.submit-group {
+    align-items: center; /* Centra el botón */
+    margin-top: 2rem;
+}
+
+/* --- 9. Estilos de Componente 3: Tarjetas de Contenido --- */
+
+/* Contenedor Flexbox para alinear las tarjetas internamente de forma horizontal */
+.card-showcase {
+    display: flex;
+    flex-direction: row; /* Horizontalmente alineados */
+    gap: 10px;
+    padding: 1rem;
+    overflow-x: auto; /* Permite scroll horizontal si no caben */
+    justify-content: flex-start;
+    align-items: stretch; /* Asegura que todas las tarjetas tengan la misma altura */
+    background-color: transparent;
+    border: none;
+}
+
+.ui-card {
+    /* Flexbox: Define el tamaño y comportamiento de cada tarjeta */
+    flex: 0 0 230px; /* Tamaño fijo, no crece, no se encoge, ancho de 300px */
+    min-width: 20px;
+    background-color: var(--color-light);
+    border-radius: var(--border-radius);
+    overflow: hidden; /* Importante para las imágenes */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #dee2e6;
+}
+
+.ui-card:hover {
+    transform: translateY(-5px); /* Transformación: Elevación sutil */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card-title {
+    color: var(--color-primary);
+    margin-top: 0;
+    font-size: 1.25rem;
+}
+
+.card-text {
+    font-size: 0.95rem;
+    color: var(--color-secondary);
+}
+
+/* Tarjeta 1: Básica */
+.basic-card {
+    padding: var(--padding-base);
+    text-align: left;
+}
+
+
+/* Tarjeta 2: Con Imagen (Uso de Pseudo-elemento para placeholder de imagen) */
+.image-card .card-header-img {
+    height: 120px;
+    background-color: #f1f1f1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.image-card .card-header-img::before { /* Pseudo-elemento ::before */
+    content: '🖼️ Imagen Placeholder';
+    color: var(--color-secondary);
+    font-size: 1.2rem;
+    opacity: 0.7;
+    background: repeating-linear-gradient(
+        45deg,
+        #f1f1f1,
+        #f1f1f1 10px,
+        #e0e0e0 10px,
+        #e0e0e0 20px
+    ); /* Fondo con patrón (CSS Avanzado) */
+}
+
+.image-card .card-content {
+    padding: var(--padding-base);
+}
+
+/* Tarjeta 3: De Perfil (Uso de CSS Grid para el layout interno) */
+.profile-card {
+    text-align: left;
+    padding: var(--padding-base);
+}
+
+.profile-info-grid {
+    display: grid; /* CSS Grid */
+    grid-template-columns: 50px 1fr; /* Columna 1: Avatar, Columna 2: Texto */
+    grid-template-rows: 1fr 1fr;
+    grid-template-areas: 
+        "avatar title"
+        "avatar subtitle";
+    gap: 5px 10px;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.profile-avatar {
+    grid-area: avatar;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: var(--color-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-avatar::before { /* Pseudo-elemento ::before */
+    content: '👤';
+    font-size: 1.5rem;
+    color: var(--color-light);
+}
+
+.profile-card .card-title {
+    grid-area: title;
+    font-size: 1.1rem;
+    margin: 0;
+}
+.profile-card .card-subtitle {
+    grid-area: subtitle;
+    font-size: 0.85rem;
+    color: var(--color-secondary);
+    margin: 0;
+}
+
+/* Clases utilitarias (para botones pequeños dentro de tarjetas) */
+.btn-small {
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
+    text-transform: none;
+    font-weight: normal;
+}
+
+/* --- 10. Media Queries (Ajuste para Tarjetas y Responsividad) --- */
+
+@media (max-width: 900px) {
+    .card-showcase {
+        justify-content: flex-start; 
+        padding-bottom: 15px;
+    }
+}
+/* Mantenemos las media queries generales para el resto de la página */
+@media (max-width: 700px) {
+    /* El Grid de botones y formularios se convierte en una sola columna en móviles */
+    .button-grid, .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 600px) {
+    .nav-paginas a, .nav-componentes a {
+        font-size: 0.85rem; padding: 0.5rem 0.75rem;
+    }
+}
+/* --- 11. Estilos de Componente 4: Navbar Responsive (Mejorado y Funcional) --- */
+
+/* Ajuste general para prevenir el scroll horizontal en móviles */
+body {
+    /* Mantener los estilos generales del body y asegurar que no haya desbordamiento horizontal */
+    overflow-x: hidden; 
+}
+
+/* Estilo Base de la Navbar (Desktop) */
+.navbar-responsive {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--color-light);
+    border-bottom: 2px solid var(--color-primary);
+    padding: 1rem var(--padding-base);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    position: relative; 
+    z-index: 105; /* Alto Z-index para el logo y el botón en la barra principal */
+}
+
+.navbar-logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+/* --- Estilos de Escritorio (Menú horizontal) --- */
+.navbar-collapse {
+    flex-grow: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.navbar-nav {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    gap: 1.5rem; 
+    align-items: center;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--color-text);
+    padding: 0.5rem 0.5rem;
+    transition: color 0.3s ease;
+    font-weight: 500;
+}
+
+.nav-link:hover,
+.nav-link.current {
+    color: var(--color-primary);
+}
+
+
+/* --- Estilos del Botón Hamburguesa (Toggler) --- */
+.navbar-toggler {
+    /* Por defecto, OCULTO en desktop. */
+    display: none; 
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    z-index: 110; /* Más alto que el menú lateral para que la 'X' se vea siempre */
+}
+
+.toggler-icon,
+.toggler-icon::before,
+.toggler-icon::after {
+    content: '';
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: var(--color-text);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+    position: absolute;
+    left: 7px;
+}
+
+.toggler-icon::before { top: -8px; }
+.toggler-icon::after { top: 8px; }
+
+/* Estilo para el cambio a 'X' cuando está abierto */
+.navbar-toggler.is-active .toggler-icon {
+    background: transparent; 
+}
+.navbar-toggler.is-active .toggler-icon::before {
+    transform: translateY(8px) rotate(45deg);
+    background-color: var(--color-danger);
+}
+.navbar-toggler.is-active .toggler-icon::after {
+    transform: translateY(-8px) rotate(-45deg);
+    background-color: var(--color-danger);
+}
+
+
+/* --- Media Query para Vista Móvil (Menú Lateral CORREGIDO) --- */
+/* --- Media Query para Vista Móvil (Menú Lateral CORREGIDO) --- */
+@media (max-width: 768px) {
+    
+    .navbar-toggler {
+    display: block; /* Muestra el botón hamburguesa */
+    }
+
+    /* 💡 CORRECCIÓN CRÍTICA: Aseguramos que la lista de enlaces sea visible 
+       dentro del menú lateral para que los elementos se muestren. 
+       Cambiamos el 'display: none' del .navbar-nav que estaba aquí. */
+    .navbar-responsive .navbar-nav {
+    display: flex; /* Ahora debe ser visible para poder organizarse verticalmente */
+    }
+
+    /* El menú principal se transforma en un menú lateral */
+    .navbar-collapse {
+    /* Posicionamiento y tamaño del menú lateral */
+    position: fixed;
+    top: 0; 
+    right: 0;
+    width: 300px;
+    max-width: 85%;
+    height: 100vh; 
+    background-color: var(--color-light); 
+    box-shadow: -4px 0 10px rgba(0, 0, 0, 0.3);
+    z-index: 100; 
+
+    /* Efecto de Deslizamiento (Off-canvas) */
+    transform: translateX(100%); /* Inicialmente fuera de la pantalla */
+    transition: transform 0.4s ease-in-out;
+
+    display: flex;
+    flex-direction: column;
+    /* CORRECCIÓN FINAL DE PADDING: Asegura que los enlaces no se corten 
+          debajo de la cabecera si la .navbar-responsive tiene padding/altura fija. */
+    padding-top: 6rem; 
+    overflow-y: auto; 
+    }
+
+    /* Estado Activo: Menú visible */
+    .navbar-collapse.is-open {
+    transform: translateX(0); /* Desliza a la vista */
+    }
+
+    /* Overlay (Fondo oscuro) - Creado con pseudo-elemento */
+    .navbar-collapse.is-open::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    /* El overlay se coloca en el espacio restante de la pantalla */
+    right: 300px; 
+    left: 0;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Oscurece el 50% */
+    z-index: 99; 
+    }
+    
+    /* Estilos del contenido interno del menú */
+    .navbar-nav {
+    flex-direction: column; /* Organiza los elementos verticalmente */
+    width: 100%;
+    margin-top: -1.5rem; 
+    }
+    
+    .nav-link {
+    display: block; 
+    padding: 1rem var(--padding-base);
+    border-bottom: 1px solid #f1f1f1;
+    font-weight: 500;
+    color: var(--color-text);
+    }
+
+    .nav-link:hover,
+    .nav-link.current {
+    background-color: var(--color-background); 
+    color: var(--color-primary);
+    }
+    
+    .nav-link.btn-primary.btn-small {
+    margin: 1rem var(--padding-base);
+    width: auto;
+    text-align: center;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    }
+}
+
+/* --- 12. Estilos de Componente 5: Modal / Diálogo --- */
+
+/* 12.1. Overlay (Fondo oscuro) */
+.ui-modal-overlay {
+    position: fixed; /* Fijo en la ventana de visualización */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* Oscurece el fondo */
+    display: none; /* OCULTO por defecto (¡Clave!) */
+    align-items: center; /* Centrado vertical */
+    justify-content: center; /* Centrado horizontal */
+    z-index: 1000; /* Asegura que esté por encima de todo lo demás */
+    opacity: 0; /* Para la transición de entrada */
+    transition: opacity 0.3s ease;
+}
+
+/* Estado activo: Visible (JavaScript cambia display y opacity) */
+.ui-modal-overlay.is-open {
+    display: flex; /* Muestra el modal */
+    opacity: 1;
+}
+
+/* 12.2. Contenido del Modal */
+.ui-modal-content {
+    background-color: var(--color-light);
+    border-radius: var(--border-radius);
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    transform: scale(0.9); /* Para la transición de entrada */
+    transition: transform 0.3s ease;
+}
+
+/* Estado activo: Animación de entrada */
+.ui-modal-overlay.is-open .ui-modal-content {
+    transform: scale(1);
+}
+
+/* 12.3. Partes internas */
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--padding-base);
+    border-bottom: 1px solid #dee2e6;
+    background-color: #f8f9fa;
+}
+
+.modal-header h3 {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 1.25rem;
+}
+
+.modal-close-btn {
+    background: transparent;
+    border: none;
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--color-secondary);
+    transition: color 0.2s ease;
+}
+
+.modal-close-btn:hover {
+    color: var(--color-danger);
+}
+
+.modal-body {
+    padding: var(--padding-base);
+    color: var(--color-secondary);
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: var(--padding-base);
+    border-top: 1px solid #dee2e6;
+    background-color: #f8f9fa;
+}
+
+/* 12.4. Modificadores de Encabezado (Variantes de Color) */
+
+/* Modal de Confirmación (Éxito) */
+.modal-header-success {
+    background-color: var(--color-success);
+    color: var(--color-light);
+    border-bottom-color: var(--color-success);
+}
+.modal-header-success h3 {
+    color: var(--color-light);
+}
+.modal-header-success .modal-close-btn {
+    color: var(--color-light);
+}
+
+/* Modal de Alerta (Peligro) */
+.modal-header-danger {
+    background-color: var(--color-danger);
+    color: var(--color-light);
+    border-bottom-color: var(--color-danger);
+}
+.modal-header-danger h3 {
+    color: var(--color-light);
+}
+.modal-header-danger .modal-close-btn {
+    color: var(--color-light);
+}
+.modal-header-danger .modal-close-btn:hover {
+    color: var(--color-warning);
+}
+
+/* Media Query para Modal en Móvil */
+@media (max-width: 600px) {
+    .ui-modal-content {
+        width: 95%;
+        margin: 20px; 
+    }
+}
+
+/* --- 13. Estilos de Componente 6: Alertas, Badges y Tooltips --- */
+
+.description-text {
+    font-size: 0.95rem;
+    color: var(--color-secondary);
+    margin-bottom: 1rem;
+}
+.alert-showcase, .badge-showcase, .tooltip-showcase {
+    padding: 1rem 0;
+}
+hr {
+    border: 0;
+    height: 1px;
+    background-color: #dee2e6;
+    margin: 2rem 0;
+}
+
+/* --- 13.1. Alertas (Alerts) --- */
+
+.ui-alert {
+    padding: 1rem 1.5rem;
+    margin-bottom: 1rem;
+    border: 1px solid transparent;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.ui-alert strong {
+    margin-right: 0.5rem;
+}
+
+/* Variantes de Color */
+.alert-success {
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+    color: var(--color-success);
+}
+
+.alert-info {
+    background-color: #d1ecf1;
+    border-color: #bee5eb;
+    color: var(--color-primary); /* Usamos color-primary para info */
+}
+
+.alert-warning {
+    background-color: #fff3cd;
+    border-color: #ffeeba;
+    color: var(--color-accent); /* Usamos color-accent (amarillo oscuro) */
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+    color: var(--color-danger);
+}
+
+
+/* --- 13.2. Etiquetas y Contadores (Badges) --- */
+
+.badge-showcase {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.ui-badge {
+    display: inline-block;
+    padding: 0.35em 0.65em;
+    font-size: 0.8rem;
+    font-weight: bold;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: baseline;
+    border-radius: 2rem; /* Bordes redondeados para un estilo de "píldora" */
+    text-transform: uppercase;
+}
+
+/* Variantes de Color para Badges */
+.badge-primary { background-color: var(--color-primary); color: var(--color-light); }
+.badge-secondary { background-color: var(--color-secondary); color: var(--color-light); }
+.badge-success { background-color: var(--color-success); color: var(--color-light); }
+.badge-danger { background-color: var(--color-danger); color: var(--color-light); }
+.badge-warning { background-color: var(--color-warning); color: var(--color-text); }
+.badge-info { background-color: #17a2b8; color: var(--color-light); }
+
+
+/* --- 13.3. Ayuda Contextual (Tooltips) --- */
+
+.tooltip-showcase {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+/* Contenedor relativo que envuelve el icono para el tooltip */
+.ui-tooltip-container {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    margin-left: 5px;
+}
+
+.tooltip-icon {
+    font-size: 1rem;
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+}
+
+/* El cuadro de texto del Tooltip (oculto por defecto) */
+.ui-tooltip-text {
+    visibility: hidden; /* Oculto por defecto */
+    width: 200px;
+    background-color: var(--color-text);
+    color: var(--color-light);
+    text-align: center;
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 0.8rem;
+    
+    /* Posicionamiento fijo */
+    position: absolute;
+    z-index: 10;
+    opacity: 0;
+    transition: opacity 0.3s, visibility 0.3s;
+    
+    /* Pequeño desfase horizontal */
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Posición Arriba (Tooltip Top) */
+.ui-tooltip-text.tooltip-top {
+    bottom: 125%; /* Aparece encima del icono */
+}
+
+/* Posición Abajo (Tooltip Bottom) */
+.ui-tooltip-text.tooltip-bottom {
+    top: 125%; /* Aparece debajo del icono */
+}
+
+
+/* Flecha del Tooltip (Pseudo-elemento para la flecha) */
+
+.ui-tooltip-text.tooltip-top::after {
+    content: "";
+    position: absolute;
+    top: 100%; /* Coloca la flecha en la parte inferior del cuadro */
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: var(--color-text) transparent transparent transparent; /* Flecha apuntando hacia abajo */
+}
+
+.ui-tooltip-text.tooltip-bottom::after {
+    content: "";
+    position: absolute;
+    bottom: 100%; /* Coloca la flecha en la parte superior del cuadro */
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: transparent transparent var(--color-text) transparent; /* Flecha apuntando hacia arriba */
+}
+
+/* Mostrar el Tooltip al pasar el mouse sobre el contenedor */
+.ui-tooltip-container:hover .ui-tooltip-text {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Efecto visual al pasar el mouse por el icono */
+.ui-tooltip-container:hover .tooltip-icon {
+    opacity: 1;
+}
+
+/* Media Query: Ocultar Tooltips en dispositivos táctiles pequeños para evitar problemas */
+@media (max-width: 600px) {
+    .ui-tooltip-container {
+        pointer-events: none; /* Deshabilita el hover en móviles */
+    }
+    .ui-tooltip-text {
+        display: none !important;
+    }
+}
+
+/* --- 14.1. Tablas de Datos (Data Tables) --- */
+
+/* Contenedor responsivo para evitar el desbordamiento horizontal */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto; 
+}
+
+.ui-data-table {
+    width: 100%;
+    border-collapse: collapse; /* Elimina el espacio entre bordes */
+    font-size: 0.95rem;
+    color: var(--color-text);
+    /* Sombra ligera para diferenciar del fondo */
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); 
+    border-radius: var(--border-radius);
+    overflow: hidden; /* Asegura que los bordes redondeados se apliquen */
+}
+
+/* Estilos del Encabezado */
+.ui-data-table thead {
+    background-color: var(--color-primary);
+    color: var(--color-light);
+}
+
+.ui-data-table th {
+    padding: 0.8rem 1rem;
+    text-align: left;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Estilos de las Celdas del Cuerpo */
+.ui-data-table td {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid #e9ecef;
+}
+
+/* Fila de Hover (efecto al pasar el cursor) */
+.ui-data-table tbody tr:hover {
+    background-color: #f8f9fa; 
+}
+
+/* Estilos para filas especiales (como una fila eliminada o importante) */
+.table-row-danger {
+    background-color: #fbe6e7; /* Fondo rosado muy claro */
+}
+.table-row-danger:hover {
+    background-color: #f7dcdb;
+}
+
+
+/* --- Responsividad para Tablas (Mobile-first) --- */
+
+@media screen and (max-width: 768px) {
+    .ui-data-table {
+        border: 0;
+    }
+
+    /* Oculta la cabecera de la tabla */
+    .ui-data-table thead {
+        display: none;
+    }
+
+    /* Hace que las filas se comporten como bloques */
+    .ui-data-table tr {
+        display: block;
+        margin-bottom: 0.8rem;
+        border: 1px solid #dee2e6;
+        border-radius: var(--border-radius);
+    }
+    .ui-data-table tbody tr:hover {
+        background-color: transparent; /* Quita el hover del bloque, si se desea */
+    }
+
+    /* Hace que las celdas se comporten como filas en el móvil */
+    .ui-data-table td {
+        display: block;
+        text-align: right;
+        padding-left: 50%; /* Espacio para la etiqueta */
+        position: relative;
+        border: none;
+        border-bottom: 1px dotted #e9ecef;
+    }
+    
+    /* Muestra la etiqueta usando data-label */
+    .ui-data-table td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 1rem;
+        width: 45%;
+        padding-right: 10px;
+        white-space: nowrap;
+        text-align: left;
+        font-weight: bold;
+        color: var(--color-primary);
+    }
+    
+    /* Estilos específicos para la última celda de cada fila */
+    .ui-data-table td:last-child {
+        border-bottom: 0;
+        text-align: center;
+        padding-left: 1rem; /* Restaura el padding para que los botones se centren mejor */
+    }
+    .ui-data-table tr.table-row-danger {
+        /* Restaura el color de fondo para la fila de peligro en móvil */
+        background-color: #fbe6e7; 
+    }
+}
+
+/* --- 14.2. Sistema de Pestañas (Tabs) --- */
+
+.ui-tabs-container {
+    background-color: var(--color-light);
+    border: 1px solid #dee2e6;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+}
+
+/* Navegación de Pestañas (Los botones) */
+.ui-tabs-nav {
+    display: flex;
+    border-bottom: 2px solid #dee2e6;
+    padding: 0 10px; /* Pequeño padding lateral */
+    flex-wrap: wrap; /* Para que las pestañas se envuelvan en pantallas pequeñas */
+}
+
+.tab-button {
+    background: none;
+    border: none;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    font-size: 1rem;
+    color: var(--color-secondary);
+    transition: color 0.3s, border-bottom 0.3s;
+    margin-bottom: -2px; /* Compensación para que la línea de la pestaña activa no se corte */
+    white-space: nowrap; /* Evita que el texto de la pestaña se rompa */
+}
+
+.tab-button:hover:not(.is-active) {
+    color: var(--color-text);
+    background-color: #f8f9fa;
+}
+
+/* Estado Activo */
+.tab-button.is-active {
+    color: var(--color-primary);
+    font-weight: 600;
+    border-bottom: 2px solid var(--color-primary);
+    background-color: var(--color-light);
+}
+
+/* Contenido de las Pestañas */
+.ui-tabs-content {
+    padding: 1.5rem;
+}
+
+.tab-panel {
+    display: none; /* Oculto por defecto */
+    animation: fadeIn 0.4s ease-out; /* Animación de entrada suave */
+}
+
+.tab-panel h4 {
+    margin-top: 0;
+    color: var(--color-primary);
+}
+
+/* Estado Activo: visible */
+.tab-panel.is-active {
+    display: block; 
+}
+
+/* Animación simple */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* --- 14.3. Acordeón (Accordion) --- */
+
+.ui-accordion-container {
+    border: 1px solid #dee2e6;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+}
+
+.ui-accordion-item {
+    border-bottom: 1px solid #dee2e6;
+}
+
+.ui-accordion-item:last-child {
+    border-bottom: none;
+}
+
+.accordion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 1rem 1.5rem;
+    background-color: var(--color-light);
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 0.3s ease;
+}
+
+.accordion-header:hover {
+    background-color: var(--color-background);
+}
+
+.accordion-header h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--color-text);
+    font-weight: 500;
+}
+
+/* Ícono de Chevron */
+.accordion-icon {
+    width: 20px;
+    height: 20px;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.accordion-icon::before {
+    content: '▼'; /* Flecha hacia abajo (cerrado) */
+    font-size: 0.8rem;
+    color: var(--color-primary);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.ui-accordion-item.is-open .accordion-icon {
+    transform: rotate(180deg); /* Gira la flecha 180 grados (abierto) */
+}
+
+.accordion-content {
+    /* Estilos del cuerpo del contenido */
+    padding: 0 1.5rem 1.5rem 1.5rem;
+    background-color: var(--color-light);
+    overflow: hidden;
+}
+
+.accordion-content p,
+.accordion-content ul {
+    margin-top: 0;
+    color: var(--color-secondary);
+}
+
+/* --- 15. Estilos de Componente 10: Carrusel de Imágenes --- */
+
+.carousel-container {
+    /* Establece el marco visible del carrusel */
+    width: 100%;
+    max-width: 800px;
+    margin: 20px auto;
+    position: relative; /* Para posicionar los botones de navegación */
+    overflow: hidden; /* ¡Clave! Oculta todas las imágenes excepto la activa */
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Contenedor interno que contendrá todas las imágenes y se deslizará */
+.carousel-track {
+    display: flex; /* Muestra las imágenes en una sola línea horizontal */
+    transition: transform 0.5s ease-in-out; /* Animación de deslizamiento suave */
+    will-change: transform; /* Optimización de rendimiento */
+}
+
+.carousel-slide {
+    /* Cada slide debe ocupar exactamente el ancho del carrusel */
+    flex: 0 0 100%; 
+    width: 100%; /* Asegura que cada imagen ocupe el 100% de la pista */
+    height: 400px; /* Altura fija para el ejemplo */
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: var(--color-light);
+    font-weight: bold;
+}
+
+/* Estilos de imagen dentro del slide (para placeholders o imágenes reales) */
+.carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Asegura que la imagen cubra todo el espacio */
+}
+
+/* --- Placeholders de Color (Para el ejemplo HTML) --- */
+.slide-1 { background-color: #337ab7; }
+.slide-2 { background-color: var(--color-primary); }
+.slide-3 { background-color: var(--color-success); }
+.slide-4 { background-color: var(--color-danger); }
+
+
+/* --- Botones de Navegación (Anterior/Siguiente) --- */
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    border: none;
+    color: var(--color-light);
+    font-size: 2rem;
+    padding: 10px 15px;
+    cursor: pointer;
+    z-index: 5;
+    transition: background-color 0.3s;
+    line-height: 1;
+}
+
+.carousel-btn:hover {
+    background-color: var(--color-primary);
+}
+
+.btn-prev {
+    left: 0;
+    border-radius: 0 var(--border-radius) var(--border-radius) 0; /* Borde redondeado a la derecha */
+}
+
+.btn-next {
+    right: 0;
+    border-radius: var(--border-radius) 0 0 var(--border-radius); /* Borde redondeado a la izquierda */
+}
+
+/* --- Puntos de Navegación (Dots) --- */
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    padding: 1rem 0;
+    gap: 10px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--color-secondary);
+    border: 2px solid var(--color-secondary);
+    cursor: pointer;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.dot.active {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    transform: scale(1.1);
+}
+.carousel-slide .slide-content {
+    /* Contenedor para centrar el texto dentro del slide */
+    padding: 2rem;
+    max-width: 90%;
+    background: rgba(0, 0, 0, 0.4); /* Fondo semi-transparente para legibilidad */
+    border-radius: var(--border-radius);
+    text-align: left;
+}
+
+.carousel-slide .slide-content h4 {
+    margin-top: 0;
+    font-size: 1.5rem;
+    color: var(--color-light);
+    border-bottom: 2px solid var(--color-light);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.carousel-slide .slide-content ul {
+    list-style: none; /* Quita los puntos por defecto */
+    padding-left: 0;
+}
+
+.carousel-slide .slide-content li {
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+    color: var(--color-light);
+}

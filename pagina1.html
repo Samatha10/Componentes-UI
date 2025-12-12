@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Librería de Componentes UI - Página 1</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="ui-header">
+        <h1>🛠️ Componentes UI Reutilizables</h1>
+        <p>Una colección estilizada con CSS Avanzado</p>
+    </header>
+
+    <nav class="nav-paginas">
+        <a href="index.html">Inicio</a>
+        <a href="pagina1.html" class="active">Página 1</a>
+        <a href="pagina2.html">Página 2</a>
+        <a href="pagina3.html">Página 3</a>
+    </nav>
+    
+    <nav class="nav-componentes">
+        <a href="#componente-1">1. Botones</a>
+        <a href="#componente-2">2. Formularios</a>
+        <a href="#componente-3">3. Tarjetas</a>
+    </nav>
+
+
+    <main class="component-container">
+        
+        <section id="componente-1" class="component-card">
+            <h2>Componente 1: Botones Estilizados</h2>
+            <p>Una colección completa de botones con distintos estilos y estados, implementados con variables CSS, transiciones y pseudo-clases.</p>
+            
+            <div class="component-visual button-grid"> 
+                
+                <div class="mini-card">
+                    <h3>Botón Primario</h3>
+                    <p>Acción principal y más prominente.</p>
+                    <button class="btn btn-primary">
+                        Primario
+                    </button>
+                </div>
+
+                <div class="mini-card">
+                    <h3>Botón Secundario</h3>
+                    <p>Acción secundaria, menos prominente.</p>
+                    <button class="btn btn-secondary">
+                        Secundario
+                    </button>
+                </div>
+
+                <div class="mini-card">
+                    <h3>Botón por Defecto</h3>
+                    <p>Estilo base, ideal para fondos claros o sutiles.</p>
+                    <button class="btn btn-default">
+                        Default
+                    </button>
+                </div>
+
+                <div class="mini-card">
+                    <h3>Botón Terciario (Outline)</h3>
+                    <p>Variante terciaria, solo borde y texto.</p>
+                    <button class="btn btn-outline btn-primary">
+                        Outline
+                    </button>
+                </div>
+
+                <div class="mini-card">
+                    <h3>Botón de Peligro</h3>
+                    <p>Para acciones destructivas o de riesgo.</p>
+                    <button class="btn btn-danger">
+                        Eliminar
+                    </button>
+                </div>
+                
+                <div class="mini-card">
+                    <h3>Botón de Advertencia</h3>
+                    <p>Para notificar al usuario sobre una posible precaución.</p>
+                    <button class="btn btn-warning">
+                        Advertencia
+                    </button>
+                </div>
+
+                <div class="mini-card">
+                    <h3>Botón de Texto</h3>
+                    <p>El más discreto, sin fondo ni borde visible.</p>
+                    <button class="btn btn-text">
+                        Ver Detalles
+                    </button>
+                </div>
+
+                <div class="mini-card">
+                    <h3>Botón de Icono</h3>
+                    <p>Acción compacta, usando solo un icono.</p>
+                    <button class="btn btn-icon-only btn-primary" title="Buscar">
+                        <span class="icon">🔍</span>
+                    </button>
+                </div>
+
+                <div class="mini-card">
+                    <h3>Botón Flotante (FAB)</h3>
+                    <p>Acción principal persistente (ej. Crear).</p>
+                    <button class="btn btn-fab btn-success" title="Crear">
+                        <span class="icon">+</span>
+                    </button>
+                </div>
+
+                <div class="mini-card">
+                    <h3>Estado :hover</h3>
+                    <p>Demostración de la transición y elevación.</p>
+                    <button class="btn btn-primary">
+                        Pasa el Mouse
+                    </button>
+                </div>
+
+                <div class="mini-card">
+                    <h3>Botón Deshabilitado</h3>
+                    <p>El botón no responde a la interacción.</p>
+                    <button class="btn btn-primary" disabled>
+                        Inactivo
+                    </button>
+                </div>
+                
+                <div class="mini-card">
+                    <h3>Botón Cargando</h3>
+                    <p>Indica una operación en curso (con animación).</p>
+                    <button class="btn btn-primary is-loading">
+                        <span class="loading-text">Cargando...</span>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+
+
+        <section id="componente-2" class="component-card">
+            <h2>Componente 2: Formulario de Registro Completo</h2>
+            <p>Ejemplo de un formulario real utilizando estilos de foco, validación y campos personalizados.</p>
+            
+            <div class="component-visual"> 
+                <form class="full-width-form">
+                    
+                    <div class="form-group">
+                        <label for="form-nombre">Nombre:</label>
+                        <input type="text" id="form-nombre" placeholder="Ingrese su nombre" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="form-apellido">Apellido:</label>
+                        <input type="text" id="form-apellido" placeholder="Ingrese su apellido">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="form-email">Correo electrónico:</label>
+                        <input type="email" id="form-email" placeholder="ejemplo@gmail.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="form-telefono">Teléfono:</label>
+                        <input type="tel" id="form-telefono" placeholder="+593 91 111 1111">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Sexo:</label>
+                        <div class="radio-showcase">
+                            <input type="radio" id="sexo-m" name="sexo" class="custom-radio" checked>
+                            <label for="sexo-m">Masculino</label>
+                            
+                            <input type="radio" id="sexo-f" name="sexo" class="custom-radio">
+                            <label for="sexo-f">Femenino</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="form-ciudad">Ciudad / País:</label>
+                        <select id="form-ciudad" required>
+                            <option value="" disabled selected>Seleccione País</option>
+                            <option value="ec">Ecuador</option>
+                            <option value="co">Colombia</option>
+                            <option value="mx">México</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group checkbox-full">
+                        <input type="checkbox" id="form-terminos" class="custom-checkbox" required>
+                        <label for="form-terminos">Acepto los términos y condiciones *</label>
+                    </div>
+
+                    <div class="form-group submit-group">
+                        <button type="submit" class="btn btn-primary">Registrarse</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+
+        <section id="componente-3" class="component-card">
+            <h2>Componente 3: Tarjetas de Contenido</h2>
+            <p>Componentes versátiles para agrupar información compleja (imágenes, texto y acciones) de forma atractiva.</p>
+            
+            <div class="component-visual card-showcase"> 
+                
+                <div class="ui-card basic-card">
+                    <h3 class="card-title">Tarjeta Básica</h3>
+                    <p class="card-text">
+                        Esta tarjeta se centra solo en el texto y una acción principal. Es ideal para avisos o contenido simple.
+                    </p>
+                    <button class="btn btn-text">Leer más</button>
+                </div>
+
+                <div class="ui-card image-card">
+                    <div class="card-header-img">
+                        </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Tarjeta de Artículo</h3>
+                        <p class="card-text">
+                            Utiliza una imagen en el encabezado para destacar el contenido visual.
+                        </p>
+                        <button class="btn btn-primary btn-small">Ver Artículo</button>
+                    </div>
+                </div>
+
+                <div class="ui-card profile-card">
+                    <div class="profile-info-grid">
+                        <div class="profile-avatar">
+                            </div>
+                        <h3 class="card-title">Nombre de Usuario</h3>
+                        <p class="card-subtitle">Desarrollador Web</p>
+                    </div>
+                    <p class="card-text">
+                        Diseñada para mostrar información de usuario con un diseño compacto y acciones.
+                    </p>
+                    <button class="btn btn-secondary btn-small">Contactar</button>
+                </div>
+                
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="ui-pagination">
+        <a href="index.html" class="page-link">Anterior</a>
+        <a href="index.html" class="page-link">Inicio</a>
+        <a href="pagina1.html" class="page-link current">1</a>
+        <a href="pagina2.html" class="page-link">2</a>
+        <a href="pagina3.html" class="page-link">3</a>
+        <a href="pagina2.html" class="page-link">Siguiente</a>
+    </footer>
+</body>
+</html>

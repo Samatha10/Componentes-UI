@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Librería de Componentes UI - Página 3</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="ui-header">
+        <h1>🚀 Componentes de Contenido y Estructura</h1>
+        <p>Elementos avanzados para la gestión de datos y navegación de contenido</p>
+    </header>
+
+    <nav class="nav-paginas">
+        <a href="index.html">Introducción</a>
+        <a href="pagina1.html">Página 1</a> 
+        <a href="pagina2.html">Página 2</a> 
+        <a href="pagina3.html" class="active">Página 3</a> 
+    </nav>
+    
+    <nav class="nav-componentes">
+        <a href="#componente-7">7. Tablas</a>
+        <a href="#componente-8">8. Pestañas (Tabs)</a>
+        <a href="#componente-9">9. Acordeón</a>
+        <a href="#componente-10">10. Carrusel</a>
+    </nav>
+
+
+    <main class="component-container">
+        
+        <section id="componente-7" class="component-card">
+            <h2>Componente 7: Tablas de Datos y Listas</h2>
+            <p>Estructuras para presentar grandes cantidades de datos de forma legible y estilizada.</p>
+
+            <div class="component-visual">
+                <div class="table-responsive">
+                    <table class="ui-data-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Producto</th>
+                                <th>Categoría</th>
+                                <th>Precio</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-label="#">1001</td>
+                                <td data-label="Producto">Laptop Ultra S.</td>
+                                <td data-label="Categoría">Electrónica</td>
+                                <td data-label="Precio">$1,250.00</td>
+                                <td data-label="Estado"><span class="ui-badge badge-success">Disponible</span></td>
+                                <td data-label="Acciones">
+                                    <button class="btn btn-small btn-info">Ver</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td data-label="#">1002</td>
+                                <td data-label="Producto">Licencia Pro</td>
+                                <td data-label="Categoría">Software</td>
+                                <td data-label="Precio">$99.99</td>
+                                <td data-label="Estado"><span class="ui-badge badge-warning">Agotado</span></td>
+                                <td data-label="Acciones">
+                                    <button class="btn btn-small btn-info">Ver</button>
+                                </td>
+                            </tr>
+                            <tr class="table-row-danger">
+                                <td data-label="#">1003</td>
+                                <td data-label="Producto">Cable USB-C</td>
+                                <td data-label="Categoría">Accesorios</td>
+                                <td data-label="Precio">$12.50</td>
+                                <td data-label="Estado"><span class="ui-badge badge-danger">Eliminado</span></td>
+                                <td data-label="Acciones">
+                                    <button class="btn btn-small btn-danger">Recuperar</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="componente-8" class="component-card">
+            <h2>Componente 8: Sistema de Pestañas (Tabs)</h2>
+            <p>Componente para organizar contenido en paneles alternables (requiere JavaScript para la funcionalidad de conmutación).</p>
+
+            <div class="component-visual">
+                <div class="ui-tabs-container">
+                    
+                    <div class="ui-tabs-nav">
+                        <button class="tab-button is-active" data-tab-target="tab-personal" aria-selected="true">Datos Personales</button>
+                        <button class="tab-button" data-tab-target="tab-config" aria-selected="false">Configuración</button>
+                        <button class="tab-button" data-tab-target="tab-historial" aria-selected="false">Historial (5)</button>
+                    </div>
+                    
+                    <div class="ui-tabs-content">
+                        
+                        <div class="tab-panel is-active" id="tab-personal" role="tabpanel">
+                            <h4>Información Básica</h4>
+                            <p>Nombre, email, teléfono, y fecha de nacimiento. Este es el primer panel visible por defecto y contiene los datos de alto valor.</p>
+                            <button class="btn btn-primary">Editar Perfil</button>
+                        </div>
+                        
+                        <div class="tab-panel" id="tab-config" role="tabpanel">
+                            <h4>Preferencias de Cuenta</h4>
+                            <p>Aquí se gestionan las notificaciones, el idioma y la zona horaria. El contenido de este panel es completamente diferente al anterior.</p>
+                            <label><input type="checkbox" checked> Recibir newsletters</label>
+                        </div>
+                        
+                        <div class="tab-panel" id="tab-historial" role="tabpanel">
+                            <h4>Historial de Actividad</h4>
+                            <p>Muestra un listado de las últimas 5 acciones o transacciones realizadas por el usuario en la plataforma. </p>
+                            <small>Última acción: 2025-12-11 10:00:00</small>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="componente-9" class="component-card">
+            <h2>Componente 9: Acordeón (Preguntas Frecuentes)</h2>
+            <p>Estructura para mostrar/ocultar secciones de contenido, ideal para Preguntas Frecuentes (FAQ) o detalles configurables. (Requiere JavaScript).</p>
+
+            <div class="component-visual">
+                <div class="ui-accordion-container">
+                    
+                    <div class="ui-accordion-item is-open">
+                        <button class="accordion-header" aria-expanded="true" aria-controls="content-1" data-accordion-target="content-1">
+                            <h3>Pregunta 1: ¿Qué son los Acordeones?</h3>
+                            <span class="accordion-icon"></span>
+                        </button>
+                        <div class="accordion-content" id="content-1" style="display: block;">
+                            <p>Los acordeones son una serie de elementos apilados donde al hacer clic en un encabezado, se expande para revelar el contenido asociado, mientras que los demás elementos pueden contraerse.</p>
+                        </div>
+                    </div>
+
+                    <div class="ui-accordion-item">
+                        <button class="accordion-header" aria-expanded="false" aria-controls="content-2" data-accordion-target="content-2">
+                            <h3>Pregunta 2: ¿Requieren JavaScript?</h3>
+                            <span class="accordion-icon"></span>
+                        </button>
+                        <div class="accordion-content" id="content-2" style="display: none;">
+                            <p>Sí, la funcionalidad de expandir y contraer, así como el manejo de las propiedades ARIA, se gestiona mejor con JavaScript.</p>
+                            <ul>
+                                <li>HTML y CSS manejan la apariencia.</li>
+                                <li>JavaScript maneja el comportamiento.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="ui-accordion-item">
+                        <button class="accordion-header" aria-expanded="false" aria-controls="content-3" data-accordion-target="content-3">
+                            <h3>Pregunta 3: ¿Cuál es su principal beneficio?</h3>
+                            <span class="accordion-icon"></span>
+                        </button>
+                        <div class="accordion-content" id="content-3" style="display: none;">
+                            <p>El principal beneficio es la optimización del espacio vertical en la página, permitiendo a los usuarios escanear las preguntas o títulos rápidamente sin ser abrumados por el contenido completo.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="componente-10" class="component-card">
+    <h2>Componente 10: Carrusel de Imágenes</h2>
+    <p>Un visor de imágenes que permite la navegación horizontal mediante botones y puntos. (Requiere JavaScript)</p>
+
+    <div class="component-visual">
+        <div class="carousel-container">
+            
+            <div class="carousel-track">
+                
+                <div class="carousel-slide slide-1">
+                    <div class="slide-content">
+                        <h4>Slide 1: Flexbox Layout</h4>
+                        <ul>
+                            <li>&#x2194; Horizontalidad de la Pista (`display: flex`)</li>
+                            <li>&#x2388; Ancho Fijo (`flex: 0 0 100%`)</li>
+                            <li>&#x2707; Transiciones CSS (`transform`)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="carousel-slide slide-2">
+                    <div class="slide-content">
+                        <h4>Slide 2: Navegación JS + Dots</h4>
+                        <ul>
+                            <li>&#x27A4; Botones Anterior/Siguiente (JS)</li>
+                            <li>&#x25CF; Puntos Indicadores (Dots)</li>
+                            <li>&#x21BB; Desplazamiento Cíclico (Loop)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="carousel-slide slide-3">
+                    <div class="slide-content">
+                        <h4>Slide 3: Diseño y Estilo</h4>
+                        <ul>
+                            <li>&#x1F4BB; Mobile-First Ready</li>
+                            <li>&#x1F5BC; `object-fit: cover` para Imágenes</li>
+                            <li>&#x1F52E; Indicadores Activos (`.dot.active`)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="carousel-slide slide-4">
+                    <div class="slide-content">
+                        <h4>Slide 4: Usabilidad (UX/A11Y)</h4>
+                        <ul>
+                            <li>&#x1F449; Flechas Posicionadas (Absolute)</li>
+                            <li>&#x1F510; `overflow: hidden` (Corte Limpio)</li>
+                            <li>&#x2713; Alto Contraste en Botones</li>
+                        </ul>
+                    </div>
+                </div>
+                
+            </div>
+
+            <button class="carousel-btn btn-prev">❮</button>
+            <button class="carousel-btn btn-next">❯</button>
+
+        </div>
+        
+        <div class="carousel-dots">
+            <span class="dot active" data-slide-index="0"></span>
+            <span class="dot" data-slide-index="1"></span>
+            <span class="dot" data-slide-index="2"></span>
+            <span class="dot" data-slide-index="3"></span>
+        </div>
+    </div>
+</section>
+
+
+    </main>
+
+    <footer class="ui-pagination">
+        <a href="pagina2.html" class="page-link">Anterior</a>
+        <a href="index.html" class="page-link">Inicio</a>
+        <a href="pagina1.html" class="page-link">1</a>
+        <a href="pagina2.html" class="page-link">2</a>
+        <a href="pagina3.html" class="page-link current">3</a>
+        <a href="#" class="page-link disabled">Siguiente</a> 
+    </footer>
+    
+    <script>
+        // --- Lógica del Sistema de Pestañas (Componente 8) ---
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const tabPanels = document.querySelectorAll('.tab-panel');
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const targetId = button.getAttribute('data-tab-target');
+                
+                // Desactivar todos los botones y paneles
+                tabButtons.forEach(btn => {
+                    btn.classList.remove('is-active');
+                    btn.setAttribute('aria-selected', 'false');
+                });
+                tabPanels.forEach(panel => {
+                    panel.classList.remove('is-active');
+                });
+
+                // Activar el botón y el panel objetivo
+                button.classList.add('is-active');
+                button.setAttribute('aria-selected', 'true');
+
+                const targetPanel = document.getElementById(targetId);
+                if (targetPanel) {
+                    targetPanel.classList.add('is-active');
+                }
+            });
+        });
+        
+        // --- Lógica del Acordeón (Componente 9) ---
+        const accordionItems = document.querySelectorAll('.ui-accordion-item');
+
+        accordionItems.forEach(item => {
+            const header = item.querySelector('.accordion-header');
+            const content = item.querySelector('.accordion-content');
+
+            header.addEventListener('click', () => {
+                const isCurrentlyOpen = item.classList.contains('is-open');
+
+                // 1. Cierra todos los demás ítems (comportamiento de Acordeón exclusivo)
+                accordionItems.forEach(otherItem => {
+                    if (otherItem !== item && otherItem.classList.contains('is-open')) {
+                        otherItem.classList.remove('is-open');
+                        otherItem.querySelector('.accordion-content').style.display = 'none';
+                        otherItem.querySelector('.accordion-header').setAttribute('aria-expanded', 'false');
+                    }
+                });
+
+                // 2. Abre o cierra el ítem actual
+                if (isCurrentlyOpen) {
+                    // Cierra
+                    item.classList.remove('is-open');
+                    content.style.display = 'none';
+                    header.setAttribute('aria-expanded', 'false');
+                } else {
+                    // Abre
+                    item.classList.add('is-open');
+                    content.style.display = 'block';
+                    header.setAttribute('aria-expanded', 'true');
+                }
+            });
+        });
+
+
+        // --- Lógica del Carrusel de Imágenes (Componente 10) ---
+
+        const track = document.querySelector('.carousel-track');
+        const slides = Array.from(document.querySelectorAll('.carousel-slide'));
+        const nextButton = document.querySelector('.btn-next');
+        const prevButton = document.querySelector('.btn-prev');
+        const dotsNav = document.querySelector('.carousel-dots');
+        const dots = Array.from(dotsNav.querySelectorAll('.dot'));
+
+        let slideIndex = 0; // Índice de la diapositiva actual
+
+        // Función principal para mover el carrusel
+        const moveToSlide = (currentDot, targetDot) => {
+            // Calcula la cantidad de desplazamiento necesaria (en porcentaje)
+            const targetIndex = dots.indexOf(targetDot);
+            track.style.transform = 'translateX(-' + targetIndex * 100 + '%)';
+            slideIndex = targetIndex;
+
+            // Actualiza el indicador activo (dot)
+            updateDots(currentDot, targetDot);
+        };
+
+        // Función para actualizar los puntos de navegación
+        const updateDots = (currentDot, targetDot) => {
+            currentDot.classList.remove('active');
+            targetDot.classList.add('active');
+        };
+
+        // 1. Manejo del Botón Siguiente
+        nextButton.addEventListener('click', () => {
+            const currentDot = dots[slideIndex];
+            
+            let nextIndex = slideIndex + 1;
+            if (nextIndex >= slides.length) {
+                nextIndex = 0; // Vuelve al inicio (Loop infinito)
+            }
+            
+            const nextDot = dots[nextIndex];
+            
+            moveToSlide(currentDot, nextDot);
+        });
+
+        // 2. Manejo del Botón Anterior
+        prevButton.addEventListener('click', () => {
+            const currentDot = dots[slideIndex];
+
+            let prevIndex = slideIndex - 1;
+            if (prevIndex < 0) {
+                prevIndex = slides.length - 1; // Vuelve al final (Loop infinito)
+            }
+            
+            const prevDot = dots[prevIndex];
+            
+            moveToSlide(currentDot, prevDot);
+        });
+        
+        // 3. Manejo de los Puntos de Navegación
+        dotsNav.addEventListener('click', e => {
+            if (!e.target.matches('.dot')) return; // Solo si se hizo clic en un dot
+
+            const targetDot = e.target;
+            const currentDot = dots[slideIndex];
+
+            moveToSlide(currentDot, targetDot);
+        });
+    </script>
+
+</body>
+</html>
